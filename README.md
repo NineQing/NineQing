@@ -25,7 +25,7 @@
 
 > 🧑‍💻 一名全栈开发者，专注 **音视频应用 / 影视CMS / 网站与小程序** 的开发与折腾
 > 🛠️ 喜欢把一套想法做成能直接跑起来的完整产品，从前端页面到后端接口
-> 🌐 个人主页：[nineqing.example.com](https://nineqing.example.com)
+> 🌐 个人主页：[nineqing.github.io/NineQing](https://nineqing.github.io/NineQing)
 
 <p align="center">
   <a href="https://github.com/NineQing"><img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub"/></a>
@@ -100,14 +100,7 @@
   精选项目
 </h2>
 
-<!--
-  ═══ 精选项目：动态卡(自生成SVG，真实数据·每日自动更新) + 自绘卡(常驻兜底) ═══
-  动态卡由 .github/workflows/cards.yml 生成到 assets/ 目录，永不裂图。
-  若哪天动态卡缺图，下面的自绘卡始终常驻兜底，不会出现开天窗。
--->
 
-<!-- ① 动态 pin 卡：真实星标/语言/描述，Actions 每日更新。
-     注意：只放本人原创(非 fork)仓库，readme-stats 对 fork 仓库会报 User Repository Not found -->
 <p align="center">
   <sub>✨ 卡片由 GitHub Actions 每日自动更新（真实 Star / 语言 / 描述）</sub>
 </p>
