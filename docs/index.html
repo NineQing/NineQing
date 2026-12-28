@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>NineQing · 玖卿 | 全栈 · 音视频 · 影视CMS</title>
-<meta name="description" content="玖卿 NineQing 的个人主页：全栈开发，专注音视频应用、影视CMS、网站与小程序。" />
+<title>NineQing·玖卿|全栈音·视频·影视CMS</title>
+<meta name="description" content="NineQing 的个人主页：全栈开发，专注音视频应用、影视CMS、网站与小程序。" />
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌊</text></svg>" />
 <style>
 :root{
@@ -23,7 +23,7 @@ section{padding:70px 0;position:relative;z-index:2}
 a{color:inherit}
 
 /* ===== 动态背景 ===== */
-.bg{position:fixed;inset:0;z-index:0;overflow:hidden;background:
+.bg{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:
   radial-gradient(1200px 600px at 80% -10%,rgba(14,165,233,.10),transparent 60%),
   radial-gradient(900px 500px at -10% 100%,rgba(110,231,183,.14),transparent 60%),#fff}
 .blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.5;animation:float 18s ease-in-out infinite}
@@ -31,13 +31,12 @@ a{color:inherit}
 .blob.b2{width:300px;height:300px;background:#99f6e4;bottom:12%;right:-40px;animation-delay:-6s}
 .blob.b3{width:240px;height:240px;background:#ddd6fe;top:50%;left:55%;animation-delay:-12s}
 @keyframes float{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(30px,-24px) scale(1.06)}66%{transform:translate(-22px,16px) scale(.95)}}
-/* 网格纹理 */
 .bg:after{content:"";position:absolute;inset:0;opacity:.35;
   background-image:linear-gradient(rgba(15,23,42,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(15,23,42,.03) 1px,transparent 1px);
   background-size:44px 44px;mask-image:radial-gradient(circle at 50% 30%,#000,transparent 75%)}
 
 /* ===== 导航 ===== */
-header{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);
+header{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
   background:rgba(255,255,255,.78);border-bottom:1px solid var(--line)}
 .nav{display:flex;align-items:center;justify-content:space-between;height:62px}
 .logo{font-weight:800;font-size:17px;letter-spacing:.3px}
@@ -55,15 +54,37 @@ header{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);
   padding:6px 13px;border-radius:999px;margin-bottom:16px}
 h1{font-size:44px;line-height:1.18;font-weight:800;letter-spacing:-.5px}
 @media(max-width:640px){h1{font-size:32px}}
-.typing{min-height:38px;margin:16px 0 8px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.typing .tw-txt{font-family:"SF Mono",Consolas,monospace;font-size:17px;font-weight:700;padding:5px 12px;border-radius:8px;
-  background:linear-gradient(90deg,#e0f2fe,#ccfbf1);color:#0369a1;border:1px solid #bae6fd;
-  background-clip:padding-box;box-shadow:0 2px 10px rgba(14,165,233,.12)}
-.typing .tw-cur{display:inline-block;width:3px;height:22px;background:linear-gradient(180deg,var(--sky),var(--teal));border-radius:2px;animation:blink .7s steps(1) infinite}
-.typing .tw-tag{font-size:11px;font-weight:800;letter-spacing:1px;color:#0f766e;background:#ccfbf1;padding:3px 8px;border-radius:999px}
-@keyframes blink{50%{opacity:0;transform:scaleY(.6)}}
-@media(max-width:640px){.typing .tw-txt{font-size:14px}}
-@keyframes blink{50%{opacity:0}}
+
+/* ===== 打字机（独立层级，绝不被裁剪） ===== */
+.typing{min-height:46px;margin:18px 0 12px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  position:relative;z-index:5;isolation:isolate}
+.typing .tw-tag{flex:0 0 auto;font-size:11px;font-weight:800;letter-spacing:1px;color:#0f766e;
+  background:#ccfbf1;padding:5px 10px;border-radius:999px;line-height:1;animation:tagPulse 2.6s ease-in-out infinite}
+@keyframes tagPulse{0%,100%{box-shadow:0 0 0 0 rgba(20,184,166,.34)}50%{box-shadow:0 0 0 6px rgba(20,184,166,0)}}
+.typing .tw-txt{position:relative;display:inline-block;font-family:"SF Mono",Consolas,"PingFang SC",monospace;
+  font-size:17px;font-weight:800;letter-spacing:.3px;padding:7px 15px;border-radius:9px;
+  /* 渐变文字 + 发光：肉眼可见的炫酷效果 */
+  color:#0369a1;
+  background:linear-gradient(90deg,#e0f2fe,#ccfbf1);border:1px solid #bae6fd;
+  box-shadow:0 4px 14px rgba(14,165,233,.18);white-space:nowrap;overflow:hidden;
+  max-width:100%;vertical-align:middle;transition:background .4s}
+/* 打字中：渐变文字高亮态 */
+.typing.typing-now .tw-txt{
+  background:linear-gradient(90deg,#0EA5E9,#14B8A6 50%,#6EE7B7);
+  border-color:transparent;box-shadow:0 6px 20px rgba(14,165,233,.34)}
+.typing.typing-now .tw-txt .tw-inner{
+  background:linear-gradient(90deg,#ffffff,#e0f2fe);-webkit-background-clip:text;background-clip:text;color:transparent}
+.typing .tw-inner{display:inline-block;transition:transform .18s}
+.typing.typing-now .tw-inner{animation:txtPop .3s ease}
+@keyframes txtPop{0%{transform:translateY(3px) scale(.99)}100%{transform:none}}
+@media(max-width:640px){.typing .tw-txt{font-size:14px;padding:6px 12px}}
+.typing .tw-cur{flex:0 0 auto;display:inline-block;width:3px;height:22px;border-radius:2px;
+  background:linear-gradient(180deg,var(--sky),var(--teal));animation:blink .7s steps(1) infinite;vertical-align:middle;
+  box-shadow:0 0 8px rgba(14,165,233,.6)}
+@keyframes blink{50%{opacity:0;transform:scaleY(.55)}}
+/* 按钮：始终可见，不被任何动画/裁剪影响 */
+.btns{position:relative;z-index:5;opacity:1!important;transform:none!important;visibility:visible}
+
 .lead{color:var(--soft);font-size:15.5px;margin:12px 0 22px;max-width:520px}
 @media(max-width:860px){.lead{margin-left:auto;margin-right:auto}}
 .btns{display:flex;gap:12px;flex-wrap:wrap}
@@ -74,24 +95,29 @@ h1{font-size:44px;line-height:1.18;font-weight:800;letter-spacing:-.5px}
 .btn.ghost{border:1px solid var(--line);color:var(--ink)}
 .btn.ghost:hover{border-color:var(--sky);color:var(--sky)}
 
-/* 头像卡 */
+/* 头像卡
+   ⚠️ .avatar-wrap 固定 214px 隔离浮动动画：.avatar 带 overflow:hidden 且做 translateY 动画，
+      若不加这层固定尺寸包裹，动画位移会撑高裁剪区，把 Hero 下方「查看项目 / GitHub」按钮挤出可视区 */
 .avatar-card{position:relative;display:flex;flex-direction:column;align-items:center;gap:16px}
+.avatar-wrap{position:relative;width:214px;height:214px;flex:0 0 214px;
+  display:flex;align-items:center;justify-content:center;transform:translateZ(0)}
 .ring{position:absolute;width:214px;height:214px;border-radius:50%;
   background:conic-gradient(from 0deg,var(--sky),var(--mint),var(--teal),var(--sky));
-  animation:spin 8s linear infinite;filter:blur(.5px)}
+  animation:spin 8s linear infinite;z-index:1}
 .ring:after{content:"";position:absolute;inset:5px;background:#fff;border-radius:50%}
 @keyframes spin{to{transform:rotate(360deg)}}
 .avatar{width:194px;height:194px;border-radius:50%;position:relative;z-index:2;overflow:hidden;
-  display:flex;align-items:center;justify-content:center;font-size:76px;
+  display:flex;align-items:center;justify-content:center;font-size:76px;flex:0 0 194px;
   background:linear-gradient(135deg,#e0f2fe,#ccfbf1);box-shadow:0 12px 30px rgba(14,165,233,.2);
-  animation:hover 5s ease-in-out infinite}
-.avatar img{width:100%;height:100%;object-fit:cover;display:block}
-@keyframes hover{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+  animation:avfloat 5s ease-in-out infinite}
+.avatar>img{width:100%;height:100%;object-fit:cover;display:block}
+.avatar>svg{width:100%;height:100%;display:block}
+@keyframes avfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
 .socials{display:flex;gap:9px;position:relative;z-index:2}
 .socials a{width:38px;height:38px;border-radius:11px;background:#fff;border:1px solid var(--line);
   display:flex;align-items:center;justify-content:center;font-size:17px;text-decoration:none;
   transition:.25s;box-shadow:0 3px 10px rgba(15,23,42,.05)}
-.socials a:hover{transform:translateY(-3px) rotate(-6deg);border-color:transparent;background:var(--grad)}
+.socials a:hover{transform:translateY(-3px) rotate(-6deg);border-color:transparent;background:var(--grad);color:#fff}
 .socials a svg{width:18px;height:18px;fill:currentColor}
 
 /* ===== 区块标题 ===== */
@@ -99,15 +125,18 @@ h1{font-size:44px;line-height:1.18;font-weight:800;letter-spacing:-.5px}
 .stitle{text-align:center;font-size:29px;font-weight:800;margin:6px 0 8px;letter-spacing:-.4px}
 .sdesc{text-align:center;color:var(--soft);font-size:14px;max-width:620px;margin:0 auto 34px}
 
-/* ===== 统计 ===== */
+/* ===== 统计 / 亮点卡 ===== */
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
 @media(max-width:720px){.stats{grid-template-columns:repeat(2,1fr)}}
-.stat{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 10px;text-align:center;
-  box-shadow:var(--shadow);transition:.3s}
-.stat:hover{transform:translateY(-4px);border-color:#bae6fd}
-.stat .si{display:block;font-size:26px;margin-bottom:6px}
-.stat b{display:block;font-size:27px;font-weight:800;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1.2}
-.stat span{font-size:12.5px;color:var(--soft);font-weight:600}
+.stat{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 14px;text-align:center;
+  box-shadow:var(--shadow);transition:.3s;position:relative;overflow:hidden}
+.stat:before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--grad);opacity:0;transition:.3s}
+.stat:hover{transform:translateY(-4px);border-color:#bae6fd;box-shadow:0 16px 30px rgba(14,165,233,.14)}
+.stat:hover:before{opacity:1}
+.stat .si{display:block;font-size:26px;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;margin-bottom:6px;transition:.3s}
+.stat:hover .si{transform:scale(1.15)}
+.stat b{display:block;font-size:16px;font-weight:800;color:var(--ink);line-height:1.35;margin-bottom:4px}
+.stat span{font-size:12.5px;color:var(--soft);font-weight:600;line-height:1.5}
 
 /* ===== 关于我 ===== */
 .cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
@@ -117,7 +146,7 @@ h1{font-size:44px;line-height:1.18;font-weight:800;letter-spacing:-.5px}
 .icard:before{content:"";position:absolute;left:0;top:0;right:0;height:3px;background:var(--grad);opacity:0;transition:.3s}
 .icard:hover{transform:translateY(-6px);box-shadow:0 18px 34px rgba(14,165,233,.16);border-color:#bae6fd}
 .icard:hover:before{opacity:1}
-.icard .ico{font-size:32px;margin-bottom:10px;animation:hover 4s ease-in-out infinite}
+.icard .ico{font-size:32px;margin-bottom:10px;animation:avfloat 4s ease-in-out infinite}
 .icard h3{font-size:17px;margin-bottom:12px}
 .icard ul{list-style:none}
 .icard li{font-size:13.5px;color:var(--soft);padding:5px 0 5px 16px;position:relative}
@@ -130,38 +159,41 @@ h1{font-size:44px;line-height:1.18;font-weight:800;letter-spacing:-.5px}
 .chip:hover{background:var(--grad);color:#fff;border-color:transparent;transform:translateY(-3px) scale(1.05);
   box-shadow:0 8px 18px rgba(14,165,233,.26)}
 .gtitle{text-align:center;font-size:13px;font-weight:800;color:var(--soft);letter-spacing:1.5px;margin:26px 0 12px}
-.bars{max-width:620px;margin:0 auto;display:flex;flex-direction:column;gap:11px}
+.bars{max-width:620px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
 .bar{display:flex;align-items:center;gap:12px;font-size:13px;font-weight:600}
-.bar .nm{width:96px;text-align:right;color:var(--soft);flex-shrink:0}
-.bar .tr{flex:1;height:9px;border-radius:999px;background:#eef2f6;overflow:hidden}
-.bar .fl{display:block;height:100%;width:0;border-radius:999px;background:var(--grad);transition:width 1.3s cubic-bezier(.2,.7,.2,1)}
-.bar .tr{position:relative;overflow:hidden}
-.bar .tr:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 60%,rgba(255,255,255,.55) 80%,transparent);transform:translateX(-100%);animation:shine 2.6s ease-in-out infinite}
-@keyframes shine{0%{transform:translateX(-100%)}55%{transform:translateX(100%)}100%{transform:translateX(100%)}}
+.bar .nm{width:100px;text-align:right;color:var(--soft);flex-shrink:0}
+.bar .tr{flex:1;height:10px;border-radius:999px;background:#eef2f6;position:relative;overflow:hidden;
+  box-shadow:inset 0 1px 3px rgba(15,23,42,.06)}
+.bar .fl{display:block;height:100%;width:0;max-width:100%;border-radius:999px;background:var(--grad);
+  transition:width 1.3s cubic-bezier(.2,.7,.2,1);position:relative}
+.bar .fl:after{content:"";position:absolute;inset:0;border-radius:999px;
+  background:linear-gradient(90deg,transparent 55%,rgba(255,255,255,.6) 75%,transparent);
+  transform:translateX(-100%);animation:shine 2.6s ease-in-out infinite}
+@keyframes shine{0%,55%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
 .bar.done .fl{width:var(--w)}
-.bar .pc{width:38px;font-size:12px;color:var(--soft);font-variant-numeric:tabular-nums}
+.bar .pc{width:40px;text-align:left;font-size:12px;color:#0f766e;font-weight:800;font-variant-numeric:tabular-nums}
 
-/* ===== 项目 ===== */
+/* ===== 项目（浅色卡） ===== */
 .projects{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
 @media(max-width:760px){.projects{grid-template-columns:1fr}}
-.proj{background:var(--ink);color:#e2e8f0;border-radius:18px;padding:22px;text-decoration:none;
-  display:block;transition:.32s;border:1px solid rgba(255,255,255,.07);position:relative;overflow:hidden}
-.proj:before{content:"";position:absolute;inset:0;background:var(--grad);opacity:0;transition:.32s}
+.proj{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;text-decoration:none;
+  display:block;transition:.32s;position:relative;overflow:hidden;box-shadow:var(--shadow)}
+.proj:before{content:"";position:absolute;left:0;top:0;right:0;height:3px;background:var(--grad);opacity:0;transition:.32s}
 .proj>*{position:relative;z-index:1}
 .proj:after{content:"";position:absolute;width:150px;height:150px;border-radius:50%;
-  background:radial-gradient(circle,rgba(110,231,183,.28),transparent 70%);right:-40px;top:-40px;transition:.4s}
-.proj:hover{transform:translateY(-7px);box-shadow:0 20px 38px rgba(14,165,233,.3)}
-.proj:hover:before{opacity:.09}
+  background:radial-gradient(circle,rgba(110,231,183,.30),transparent 70%);right:-40px;top:-40px;transition:.4s}
+.proj:hover{transform:translateY(-7px);box-shadow:0 20px 38px rgba(14,165,233,.20);border-color:#bae6fd}
+.proj:hover:before{opacity:1}
 .proj:hover:after{transform:scale(1.5)}
 .phead{display:flex;align-items:center;gap:10px;margin-bottom:10px}
 .pico{font-size:26px;transition:.3s}
 .proj:hover .pico{transform:scale(1.18) rotate(-8deg)}
-.pname{font-size:18px;font-weight:700;color:#fff}
-.pdesc{font-size:13.5px;color:#94a3b8;min-height:40px}
+.pname{font-size:18px;font-weight:800;color:var(--ink)}
+.pdesc{font-size:13.5px;color:var(--soft);min-height:40px}
 .pmeta{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap;align-items:center}
-.tag{font-size:11.5px;padding:3px 10px;border-radius:999px;background:rgba(14,165,233,.16);color:#7dd3fc;font-weight:600}
-.tag.lang{background:rgba(20,184,166,.16);color:#5eead4}
-.tag.star{background:rgba(251,191,36,.14);color:#fcd34d}
+.tag{font-size:11.5px;padding:3px 10px;border-radius:999px;background:#e0f2fe;color:#0369a1;font-weight:700}
+.tag.lang{background:#ccfbf1;color:#0f766e}
+.tag.star{background:#fef3c7;color:#b45309}
 .more{display:flex;gap:10px;justify-content:center;margin-top:26px;flex-wrap:wrap}
 
 /* ===== 时间线 ===== */
@@ -183,23 +215,20 @@ h1{font-size:44px;line-height:1.18;font-weight:800;letter-spacing:-.5px}
   background:var(--grad);color:#fff;font-weight:700;text-decoration:none;box-shadow:var(--shadow);transition:.25s}
 .mailbtn:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(14,165,233,.32)}
 
-/* footer */
 footer{border-top:1px solid var(--line);padding:28px 0;text-align:center;color:var(--soft);font-size:13px;position:relative;z-index:2}
 .heart{color:#14B8A6}
 
-/* 滚动出现 */
-.reveal{opacity:0;transform:translateY(26px);transition:.7s cubic-bezier(.2,.7,.2,1)}
-.reveal.show{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.blob,.ring,.avatar{animation:none}}
+/* 滚动出现（带兜底：JS 失效也会显示） */
+.reveal{opacity:1;transform:none}
+.js-anim .reveal{opacity:0;transform:translateY(26px);transition:.7s cubic-bezier(.2,.7,.2,1)}
+.js-anim .reveal.show{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1!important;transform:none!important;transition:none}.blob,.ring,.avatar{animation:none}}
 
-/* 回到顶部 */
 .top{position:fixed;right:20px;bottom:20px;width:44px;height:44px;border-radius:12px;
   background:#fff;border:1px solid var(--line);display:none;align-items:center;justify-content:center;
   font-size:17px;cursor:pointer;box-shadow:var(--shadow);transition:.25s;z-index:40}
 .top:hover{background:var(--grad);color:#fff;transform:translateY(-2px)}
 .top.on{display:flex}
-
-/* 进度条 */
 .progress{position:fixed;left:0;top:0;height:3px;width:0;background:var(--grad);z-index:60;transition:width .1s linear}
 </style>
 </head>
@@ -226,7 +255,12 @@ footer{border-top:1px solid var(--line);padding:28px 0;text-align:center;color:v
     <div>
       <span class="badge">👋 你好，欢迎来到玖卿的小站</span>
       <h1>我是玖卿<br /><span class="grad-text">精雕细琢，成就非凡</span></h1>
-      <div class="typing" id="typing"><span class="tw-tag">DEV</span><span class="tw-txt" id="typingTxt">精雕细琢，成就非凡</span><span class="tw-cur"></span></div>
+
+      <!-- 打字机 -->
+      <div class="typing" id="typing">
+        <span class="tw-tag">DEV</span><span class="tw-txt" id="typingTxt"><span class="tw-inner" id="typingInner">音视频应用开发</span></span><span class="tw-cur" id="typingCur"></span>
+      </div>
+
       <p class="lead">全栈开发者，专注 <b>音视频应用 / 影视CMS / 网站与小程序</b>。喜欢把一套想法做成能直接跑起来的完整产品，从前端页面到后端接口，一条龙折腾到底。</p>
       <div class="btns">
         <a class="btn primary" href="#projects">查看项目 →</a>
@@ -234,25 +268,14 @@ footer{border-top:1px solid var(--line);padding:28px 0;text-align:center;color:v
       </div>
     </div>
 
+    <!-- 头像卡 -->
     <div class="avatar-card">
+     <div class="avatar-wrap">
       <div class="ring"></div>
       <div class="avatar">
-        <div class="avatar"><img src="https://avatars.githubusercontent.com/u/41006122?s=64&v=4" alt="玖卿头像" /></div>
-          <defs>
-            <linearGradient id="ag" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#0EA5E9"/><stop offset="1" stop-color="#6EE7B7"/>
-            </linearGradient>
-            <clipPath id="ac"><circle cx="100" cy="100" r="100"/></clipPath>
-          </defs>
-          <g clip-path="url(#ac)">
-            <rect width="200" height="200" fill="url(#ag)"/>
-            <path d="M0 138 Q34 118 68 138 T136 138 T200 130 V200 H0Z" fill="#ffffff" opacity=".35"/>
-            <path d="M0 152 Q38 134 76 152 T152 152 T200 146 V200 H0Z" fill="#ffffff" opacity=".5"/>
-            <circle cx="100" cy="86" r="27" fill="#ffffff" opacity=".92"/>
-            <path d="M70 200 Q74 158 100 158 Q126 158 130 200Z" fill="#ffffff" opacity=".92"/>
-          </g>
-        </svg>
+		<img src="https://avatars.githubusercontent.com/u/41006122?v=4" alt="玖卿头像" />
       </div>
+     </div>
       <div class="socials">
         <a href="https://github.com/NineQing" target="_blank" title="GitHub">
           <svg viewBox="0 0 24 24"><path d="M12 .5C5.73.5.5 5.73.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.55v-1.92c-3.2.7-3.88-1.54-3.88-1.54-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 5.74 0c2.18-1.49 3.14-1.18 3.14-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.84 1.18 3.1 0 4.43-2.69 5.4-5.25 5.69.41.36.78 1.06.78 2.14v3.17c0 .3.2.66.8.55A11.5 11.5 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5Z"/></svg>
@@ -278,16 +301,15 @@ footer{border-top:1px solid var(--line);padding:28px 0;text-align:center;color:v
 <section id="stats" style="padding-top:24px">
   <div class="wrap">
     <div class="stats reveal">
-      <div class="stat"><span class="si">🎯</span><b style="font-size:16px">全栈开发</b><span>前端页面 → 后端接口，一条龙落地</span></div>
-      <div class="stat"><span class="si">📺</span><b style="font-size:16px">音视频 / 影视CMS</b><span>点播 · 直播 · 短剧，可复用方案</span></div>
-      <div class="stat"><span class="si">🧰</span><b style="font-size:16px">PHP · JS · MySQL</b><span>Nginx 部署，响应式前端</span></div>
-      <div class="stat"><span class="si">🚀</span><b style="font-size:16px">持续折腾中</b><span>把想法做成能直接跑的成品</span></div>
-
+      <div class="stat"><span class="si">🎯</span><b>全栈开发</b><span>前端页面 → 后端接口<br />一条龙落地</span></div>
+      <div class="stat"><span class="si">📺</span><b>音视频 / 影视CMS</b><span>点播 · 直播 · 短剧<br />可复用方案</span></div>
+      <div class="stat"><span class="si">🧰</span><b>PHP · JS · MySQL</b><span>Nginx 部署<br />响应式前端</span></div>
+      <div class="stat"><span class="si">🚀</span><b>持续折腾中</b><span>把想法做成<br />能直接跑的成品</span></div>
     </div>
   </div>
 </section>
 
-<!-- ===== 关于我 ===== -->
+<!-- ===== About ===== -->
 <section id="about">
   <div class="wrap">
     <div class="kicker reveal">About Me</div>
@@ -295,66 +317,61 @@ footer{border-top:1px solid var(--line);padding:28px 0;text-align:center;color:v
     <p class="sdesc reveal">一边写业务代码，一边把整套方案打磨成能直接跑的成品。从播放页到接口，从采集到部署，能自己来的绝不求人。</p>
     <div class="cards3">
       <div class="icard reveal">
-        <div class="ico">📺</div>
-        <h3>音视频与影视应用</h3>
+        <div class="ico">🎬</div>
+        <h3>音视频 & 播放</h3>
         <ul>
-          <li>开发影视 / 点播类 APP 前后端</li>
-          <li>对接苹果CMS 等采集资源</li>
-          <li>折腾播放器与视听体验优化</li>
-          <li>封装可复用的视听站点源码</li>
+          <li>点播 / 直播播放页与播放器封装</li>
+          <li>多源解析、播放体验与兼容性打磨</li>
+          <li>移动端 / TV 端适配</li>
         </ul>
       </div>
       <div class="icard reveal">
-        <div class="ico">🧰</div>
-        <h3>全栈开发</h3>
+        <div class="ico">🧩</div>
+        <h3>影视 CMS & 站点</h3>
         <ul>
-          <li>前端 HTML / JS / 响应式页面</li>
-          <li>后端 PHP / ThinkPHP / 接口</li>
-          <li>数据 MySQL / 缓存 / 采集</li>
-          <li>部署 Nginx / 服务器环境</li>
+          <li>采集、分类、SEO 一条龙搭建</li>
+          <li>模板二次开发与性能优化</li>
+          <li>Nginx + 缓存部署上线</li>
         </ul>
       </div>
       <div class="icard reveal">
-        <div class="ico">🚀</div>
-        <h3>产品与折腾</h3>
+        <div class="ico">🛠️</div>
+        <h3>全栈 & 工具</h3>
         <ul>
-          <li>把想法做成能直接跑的成品</li>
-          <li>持续迭代站点与小程序</li>
-          <li>关注逆向与安卓工具</li>
-          <li>热衷开源与分享源码</li>
+          <li>PHP / Node 后端接口</li>
+          <li>响应式前端与小程序</li>
+          <li>顺手写点提效小工具</li>
         </ul>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ===== 技能 ===== -->
+<!-- ===== Skills ===== -->
 <section id="skills">
   <div class="wrap">
     <div class="kicker reveal">Skills & Tools</div>
     <div class="stitle reveal">🛠️ 技能与工具</div>
     <p class="sdesc reveal">主力在 Web 全栈与视听方向，工具链偏实用主义：能跑起来、好维护，比花哨更重要。</p>
     <div class="skills reveal">
-      <span class="chip">PHP</span><span class="chip">ThinkPHP</span><span class="chip">HTML5</span>
-      <span class="chip">CSS3</span><span class="chip">JavaScript</span><span class="chip">Node.js</span>
-      <span class="chip">MySQL</span><span class="chip">Redis</span><span class="chip">Nginx</span>
-      <span class="chip">Linux</span><span class="chip">Docker</span><span class="chip">Git</span>
-      <span class="chip">Python</span><span class="chip">GitHub Actions</span><span class="chip">响应式布局</span>
-      <span class="chip">爬虫采集</span><span class="chip">播放器定制</span>
+      <span class="chip">PHP</span><span class="chip">JavaScript</span><span class="chip">HTML / CSS</span>
+      <span class="chip">Node.js</span><span class="chip">Python</span><span class="chip">MySQL</span>
+      <span class="chip">Redis</span><span class="chip">Nginx</span><span class="chip">Docker</span>
+      <span class="chip">Git</span><span class="chip">Linux</span><span class="chip">小程序</span>
     </div>
     <div class="gtitle reveal">熟练度自评</div>
-    <div class="bars reveal">
-      <div class="bar"><span class="nm">PHP / 后端</span><span class="tr"><i class="fl" style="--w:90%" data-w="90"></i></span><span class="pc">90%</span></div>
-      <div class="bar"><span class="nm">HTML / CSS</span><span class="tr"><i class="fl" style="--w:92%" data-w="92"></i></span><span class="pc">92%</span></div>
-      <div class="bar"><span class="nm">JavaScript</span><span class="tr"><i class="fl" style="--w:80%" data-w="80"></i></span><span class="pc">80%</span></div>
-      <div class="bar"><span class="nm">MySQL / Redis</span><span class="tr"><i class="fl" style="--w:78%" data-w="78"></i></span><span class="pc">78%</span></div>
-      <div class="bar"><span class="nm">Nginx / 部署</span><span class="tr"><i class="fl" style="--w:85%" data-w="85"></i></span><span class="pc">85%</span></div>
-      <div class="bar"><span class="nm">Python / 工具</span><span class="tr"><i class="fl" style="--w:70%" data-w="70"></i></span><span class="pc">70%</span></div>
+    <div class="bars reveal" id="bars">
+      <div class="bar"><span class="nm">PHP / 后端</span><span class="tr"><i class="fl" data-w="90"></i></span><span class="pc">90%</span></div>
+      <div class="bar"><span class="nm">HTML / CSS</span><span class="tr"><i class="fl" data-w="92"></i></span><span class="pc">92%</span></div>
+      <div class="bar"><span class="nm">JavaScript</span><span class="tr"><i class="fl" data-w="80"></i></span><span class="pc">80%</span></div>
+      <div class="bar"><span class="nm">MySQL / Redis</span><span class="tr"><i class="fl" data-w="78"></i></span><span class="pc">78%</span></div>
+      <div class="bar"><span class="nm">Nginx / 部署</span><span class="tr"><i class="fl" data-w="85"></i></span><span class="pc">85%</span></div>
+      <div class="bar"><span class="nm">Python / 工具</span><span class="tr"><i class="fl" data-w="70"></i></span><span class="pc">70%</span></div>
     </div>
   </div>
 </section>
 
-<!-- ===== 项目 ===== -->
+<!-- ===== Projects ===== -->
 <section id="projects">
   <div class="wrap">
     <div class="kicker reveal">Projects</div>
@@ -363,32 +380,32 @@ footer{border-top:1px solid var(--line);padding:28px 0;text-align:center;color:v
     <div class="projects">
       <a class="proj reveal" href="https://github.com/NineQing/nineqingaudiovisual" target="_blank">
         <div class="phead"><span class="pico">📺</span><span class="pname">nineqingaudiovisual</span></div>
-        <div class="pdesc">玖卿视听 · 音视频点播站点源码，前后端一体，含采集与播放解析，可直接部署上线。</div>
-        <div class="pmeta"><span class="tag lang">PHP</span><span class="tag">音视频</span><span class="tag">点播</span></div>
+        <div class="pdesc">玖卿视听：前后端一体的视听站点方案，含播放页、分类与采集。</div>
+        <div class="pmeta"><span class="tag lang">PHP</span><span class="tag">视听</span><span class="tag star">★ 原创</span></div>
       </a>
       <a class="proj reveal" href="https://github.com/NineQing/mowebhtv" target="_blank">
-        <div class="phead"><span class="pico">📱</span><span class="pname">mowebhtv</span></div>
-        <div class="pdesc">玖卿视听 Web · 响应式影视网站前端，适配手机 / 平板 / TV 浏览器，加载快、可二次开发。</div>
-        <div class="pmeta"><span class="tag lang">HTML</span><span class="tag">响应式</span><span class="tag">影视</span></div>
+        <div class="phead"><span class="pico">📡</span><span class="pname">mowebhtv</span></div>
+        <div class="pdesc">面向 TV / 大屏的影视前端模板，响应式布局，开箱即用。</div>
+        <div class="pmeta"><span class="tag lang">HTML</span><span class="tag">TV</span><span class="tag star">★ 原创</span></div>
       </a>
       <a class="proj reveal" href="https://github.com/NineQing/ax" target="_blank">
-        <div class="phead"><span class="pico">🛠️</span><span class="pname">ax</span></div>
-        <div class="pdesc">个人工具与实验场，存放日常折腾的小脚本、片段与折腾记录，想到就写。</div>
-        <div class="pmeta"><span class="tag lang">多语言</span><span class="tag">工具</span></div>
+        <div class="phead"><span class="pico">⚡</span><span class="pname">ax</span></div>
+        <div class="pdesc">轻量工具集，把常用折腾流程沉淀成能直接复用的小玩意。</div>
+        <div class="pmeta"><span class="tag lang">多语言</span><span class="tag">工具</span><span class="tag star">★ 原创</span></div>
       </a>
       <a class="proj reveal" href="https://github.com/NineQing/NineQing" target="_blank">
-        <div class="phead"><span class="pico">🌊</span><span class="pname">NineQing</span></div>
-        <div class="pdesc">主页配置仓库 · README 动图、卡片、奖杯与本页面的源码，由 GitHub Actions 每日自动维护。</div>
-        <div class="pmeta"><span class="tag lang">Actions</span><span class="tag">主页</span><span class="tag star">★ 配置</span></div>
+        <div class="phead"><span class="pico">🌊</span><span class="pname">NineQing 主页</span></div>
+        <div class="pdesc">本仓库：GitHub 主页 + Pages 个人站，动效与自动化卡片。</div>
+        <div class="pmeta"><span class="tag lang">HTML</span><span class="tag">Actions</span><span class="tag star">★ 原创</span></div>
       </a>
     </div>
     <div class="more reveal">
-      <a class="btn ghost" href="https://github.com/NineQing?tab=repositories" target="_blank">查看全部仓库 →</a>
+      <a class="btn ghost" href="https://github.com/NineQing?tab=repositories" target="_blank">更多项目 →</a>
     </div>
   </div>
 </section>
 
-<!-- ===== 历程 ===== -->
+<!-- ===== Timeline ===== -->
 <section id="timeline">
   <div class="wrap">
     <div class="kicker reveal">Timeline</div>
@@ -397,92 +414,118 @@ footer{border-top:1px solid var(--line);padding:28px 0;text-align:center;color:v
     <div class="tl">
       <div class="tlitem reveal">
         <div class="yr">起点</div>
-        <h4>因为热爱折腾入坑</h4>
-        <p>从搭环境、改模板开始，第一次把站点跑起来，从此走上一条龙自给自足的路。</p>
+        <h4>第一次把站点跑起来</h4>
+        <p>从改模板、配环境开始，慢慢摸清一套站点是怎么从源码变成能访问的页面。</p>
       </div>
       <div class="tlitem reveal">
         <div class="yr">深耕</div>
-        <h4>音视频与影视CMS</h4>
-        <p>围绕点播、采集、播放解析做前后端一体方案，沉淀出可复用的视听站点源码。</p>
+        <h4>扎根音视频与影视 CMS</h4>
+        <p>围绕点播、直播、短剧场景打磨播放页与采集流程，积累了可复用的模板与经验。</p>
       </div>
       <div class="tlitem reveal">
         <div class="yr">扩展</div>
-        <h4>全栈打通 + 部署运维</h4>
-        <p>PHP / MySQL 后端配响应式前端，Nginx、Docker、服务器环境自己搞定。</p>
+        <h4>往全栈与部署延伸</h4>
+        <p>补齐后端接口、数据库与 Nginx 部署，能独立完成从页面到上线的整条链路。</p>
       </div>
       <div class="tlitem reveal">
         <div class="yr">现在</div>
-        <h4>开源分享 & 主页自动化</h4>
-        <p>用 GitHub Actions 自动维护主页动图、卡片与奖杯，持续分享源码与折腾心得。</p>
+        <h4>把折腾沉淀成成品</h4>
+        <p>继续做能直接跑的开源方案，也把主页和文档一起打磨得更顺手。</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ===== 联系 ===== -->
+<!-- ===== Contact ===== -->
 <section id="contact">
   <div class="wrap contact reveal">
-    <div class="big">👋 来打个招呼吧</div>
-    <p>欢迎交流音视频、影视CMS、全栈开发，或只是来聊聊折腾。</p>
+    <div class="big">📮 交个朋友</div>
+    <p>有问题、想合作，或者单纯想聊聊音视频和折腾日常，都欢迎来找我。</p>
     <a class="mailbtn" href="mailto:your.name@example.com">✉️ 发邮件给我</a>
   </div>
 </section>
 
 <footer>
-  <div class="wrap">© <span id="yr"></span> NineQing · 精雕细琢，成就非凡 · Made with <span class="heart">♥</span> &amp; GitHub Actions</div>
-<div id="ghstat" style="text-align:center;font-size:12px;color:#94a3b8;margin-top:10px">🐙 GitHub · 加载中…</div>
+  <div class="wrap">
+    © <span id="yr">2026</span> NineQing · 玖卿 — Made with <span class="heart">♥</span> &amp; 折腾
+    <div id="ghstat" style="margin-top:8px;font-size:12px;color:#94a3b8">🐙 GitHub · 加载中…</div>
+  </div>
 </footer>
 
 <div class="top" id="top" title="回到顶部">↑</div>
 
 <script>
-/* 打字机（带兜底：任何异常都保留可见文字） */
+document.documentElement.classList.add("js-anim");
+
+/* ===== 打字机：逐字打出 + 高亮渐变态，异常也永远有可见文字 ===== */
 (function(){
   var lines=["音视频应用开发","影视CMS · 网站 · 小程序","Build things that just work","Silky smooth, end to end","精雕细琢，成就非凡"];
-  var el=document.getElementById("typingTxt");
+  var box=document.getElementById("typing");
+  var el=document.getElementById("typingInner")||document.getElementById("typingTxt");
   if(!el)return;
-  var i=0,j=0,del=false;
-  function tick(){
+  var FIRST="音视频应用开发";
+  var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function show(t){ el.textContent=t; }
+  show(FIRST);
+  if(reduce)return;                       /* 减弱动画偏好：保留静态文字 */
+  var i=0,j=0,del=false,timer=null;
+  function setBusy(on){ if(box)box.classList.toggle("typing-now",!!on); }
+  function type(){
     try{
-      var s=lines[i];
+      var s=lines[i]||FIRST;
       j+=del?-1:1;
-      el.textContent=s.slice(0,Math.max(0,j));
-      if(!del&&j>=s.length){del=true;setTimeout(tick,1500);return;}
-      if(del&&j<=0){del=false;i=(i+1)%lines.length;setTimeout(tick,200);return;}
-      setTimeout(tick,del?30:60);
-    }catch(e){el.textContent=lines[0];}
+      if(j<0){ j=0; del=false; setBusy(false); i=(i+1)%lines.length; timer=setTimeout(type,260); return; }
+      show(s.slice(0,j));
+      setBusy(true);
+      if(!del&&j>=s.length){ setBusy(false); del=true; timer=setTimeout(type,1600); return; }
+      if(del&&j<=0){ setBusy(false); del=false; i=(i+1)%lines.length; timer=setTimeout(type,260); return; }
+      timer=setTimeout(type,del?26:62);
+    }catch(e){ show(FIRST); setBusy(false); }
   }
-  tick();
+  timer=setTimeout(type,450);
+  document.addEventListener("visibilitychange",function(){
+    if(document.hidden){ clearTimeout(timer); setBusy(false); }
+    else{ clearTimeout(timer); j=0; del=false; setBusy(false); timer=setTimeout(type,320); }
+  });
 })();
 
-/* 滚动出现 + 进度条 + 回到顶部 */
-var io=new IntersectionObserver(function(es){
-  es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add("show"); io.unobserve(e.target);} });
-},{threshold:.15,rootMargin:"0px 0px -40px"});
-document.querySelectorAll(".reveal").forEach(function(n){io.observe(n);});
+/* ===== 滚动出现 + 进度条 + 回到顶部 ===== */
+if("IntersectionObserver" in window){
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add("show"); io.unobserve(e.target);} });
+  },{threshold:.12,rootMargin:"0px 0px -40px"});
+  document.querySelectorAll(".reveal").forEach(function(n){io.observe(n);});
+}
+/* 兜底：任何情况下 1.2s 后全部显示，绝不留空白 */
+setTimeout(function(){document.querySelectorAll(".reveal").forEach(function(n){n.classList.add("show");});},1200);
 
-var bar=document.getElementById("progress"),top=document.getElementById("top");
+var bar=document.getElementById("progress"),topBtn=document.getElementById("top");
 function onScroll(){
-  var h=document.documentElement.scrollHeight-innerHeight;
-  bar.style.width=(h>0?(scrollY/h*100):0)+"%";
-  top.classList.toggle("on",scrollY>500);
+  var h=document.documentElement.scrollHeight-window.innerHeight;
+  var y=window.pageYOffset||document.documentElement.scrollTop||0;
+  if(bar)bar.style.width=(h>0?(y/h*100):0)+"%";
+  if(topBtn)topBtn.classList.toggle("on",y>500);
 }
 addEventListener("scroll",onScroll,{passive:true}); onScroll();
-top.onclick=function(){scrollTo({top:0,behavior:"smooth"});};
+if(topBtn)topBtn.addEventListener("click",function(){window.scrollTo({top:0,behavior:"smooth"});});
 
-/* 技能条动画（进入视口才跑） */
-var bio=new IntersectionObserver(function(es){
-  es.forEach(function(e){
-    if(e.isIntersecting){
-      e.target.querySelectorAll(".fl").forEach(function(f,k){
-        setTimeout(function(){f.style.setProperty("--w",f.dataset.w+"%");f.classList.add("done");f.style.width=f.dataset.w+"%";},120*k+100);
-      });
-      bio.unobserve(e.target);
-    }
+/* ===== 技能条：进入视口才跑 + 强制兜底 ===== */
+function fillBars(){
+  document.querySelectorAll("#bars .bar").forEach(function(b,k){
+    var f=b.querySelector(".fl");
+    if(!f||b.classList.contains("done"))return;
+    var w=f.getAttribute("data-w")||"0";
+    b.classList.add("done");
+    setTimeout(function(){ f.style.width=w+"%"; },60*k+80);
   });
-},{threshold:.4});
-document.querySelectorAll(".bars").forEach(function(n){bio.observe(n);});
-setTimeout(function(){document.querySelectorAll(".bar .fl").forEach(function(f){f.style.setProperty("--w",f.dataset.w+"%");f.style.width=f.dataset.w+"%";});},1500);
+}
+var bio=new IntersectionObserver(function(es){
+  es.forEach(function(e){ if(e.isIntersecting){ fillBars(); bio.unobserve(e.target);} });
+},{threshold:.3});
+var barsBox=document.getElementById("bars");
+if(barsBox)bio.observe(barsBox);
+setTimeout(fillBars,1200);
+addEventListener("load",function(){setTimeout(fillBars,300);});
 
 /* 年份 */
 document.getElementById("yr").textContent=new Date().getFullYear();
@@ -493,6 +536,6 @@ fetch("https://api.github.com/users/NineQing").then(function(r){return r.json();
   var e=document.getElementById("ghstat");
   if(e)e.textContent="🐙 GitHub · "+d.public_repos+" 个公开仓库 · "+d.followers+" 位关注者";
 }).catch(function(){});
-</script></script>
+</script>
 </body>
 </html>
