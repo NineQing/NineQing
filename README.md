@@ -2,7 +2,7 @@
 
 # 🌊 NineQing · 玖卿
 
-<!-- ✏️ 打字机标语-->
+<!-- ✏️ 打字机标语 -->
 [![Typing SVG](https://readme-typing-svg.demolab.com/?font=Fira+Code&weight=600&size=22&duration=2000&pause=600&color=0EA5E9&center=true&vCenter=true&width=680&lines=%E7%B2%BE%E9%9B%95%E7%BB%86%E7%90%A2+%E6%88%90%E5%B0%B1%E9%9D%9E%E5%87%A1;%E9%9F%B3%E8%A7%86%E9%A2%91%C2%B7%E7%BD%91%E7%AB%99%C2%B7%E5%BA%94%E7%94%A8;Build+things+that+just+work;Silky+smooth%2C+end+to+end)](https://git.io/typing-svg)
 
 <p align="center">
@@ -16,7 +16,7 @@
 
 </div>
 
-<!-- 顶部波浪横幅：青蓝→湖蓝→薄荷绿，清爽丝滑 -->
+<!-- 顶部波浪横幅 -->
 <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0EA5E9,50:14B8A6,100:6EE7B7&height=240&section=header&text=NineQing&fontSize=88&fontAlignY=36&animation=fadeIn&fontColor=ffffff&desc=NineQing%C2%B7%E7%8E%96%E5%8D%BF%20%7C%20%E7%B2%BE%E9%9B%95%20%E7%BB%86%E7%90%A2%20%E6%88%90%E5%B0%B1%20%E9%9D%9E%E5%87%A1%20!&descAlignY=56" width="100%" />
 
 <div align="center">
@@ -84,7 +84,7 @@
 </table>
 
 <h2 align="center">
-  <img src="https://media2.giphy.com/media/QssGEmpkyEOhBCb7e1/giphy.gif?cid=ecf05e47a0n3gi1bfqntqmob8g9aid1oyj2wr3ds3mg700bl&rid=giphy.gif" width="26px" height="26px" style="vertical-align: middle; position: relative; top: -2px;"/>
+  <img src="https://media2.giphy.com/media/QssGEmpkyEOhBCb7e1/giphy.gif?cid=ecf05e47a0n3gi1bfqntqmob8g9aid1oyj2wr3ds3mg700bl&rid=giphy.gif" width="26px" height="26px" style="vertical-align: middle; position: relative; top: -2px;" alt="🛠️"/>
   技能与工具
 </h2>
 
@@ -95,25 +95,26 @@
 <img width="100%" src="https://capsule-render.vercel.app/api?type=soft&color=gradient&customColorList=6,11,20&height=3" />
 
 <h2 align="center">
-  <img src="https://media.giphy.com/media/iY8CRBdQXODJSCERIr/giphy.gif" width="26px" height="26px" style="vertical-align: middle; position: relative; top: -2px;"/>
+  <img src="https://media.giphy.com/media/iY8CRBdQXODJSCERIr/giphy.gif" width="26px" height="26px" style="vertical-align: middle; position: relative; top: -2px;" alt="🚀"/>
   精选项目
 </h2>
 
+<!-- ✏️ 精选项目 -->
 <div align="center">
-  <a href="https://github.com/NineQing/NineQingVodWeb">
-    <img src="https://github-readme-stats.vercel.app/api/pin/?username=NineQing&repo=NineQingVodWeb&theme=shade-of-purple&hide_border=true&title_color=0EA5E9&icon_color=14B8A6&text_color=cbd5e1" width="49%" />
+  <a href="https://github.com/NineQing/nineqingaudiovisual">
+    <img src="https://github-readme-stats.vercel.app/api/pin/?username=NineQing&repo=nineqingaudiovisual&theme=oneDark&hide_border=true&title_color=0EA5E9&icon_color=14B8A6&text_color=cbd5e1" width="49%" alt="nineqingaudiovisual" />
   </a>
-  <a href="https://github.com/NineQing/NineQingMvWeb">
-    <img src="https://github-readme-stats.vercel.app/api/pin/?username=NineQing&repo=NineQingMvWeb&theme=shade-of-purple&hide_border=true&title_color=14B8A6&icon_color=6EE7B7&text_color=cbd5e1" width="49%" />
+  <a href="https://github.com/NineQing/MarcoMovie">
+    <img src="https://github-readme-stats.vercel.app/api/pin/?username=NineQing&repo=MarcoMovie&theme=oneDark&hide_border=true&title_color=14B8A6&icon_color=6EE7B7&text_color=cbd5e1" width="49%" alt="MarcoMovie" />
   </a>
 </div>
 
 <div align="center">
-  <a href="https://github.com/NineQing/nineqingaudiovisual">
-    <img src="https://github-readme-stats.vercel.app/api/pin/?username=NineQing&repo=nineqingaudiovisual&theme=shade-of-purple&hide_border=true&title_color=6366F1&icon_color=0EA5E9&text_color=cbd5e1" width="49%" />
+  <a href="https://github.com/NineQing/CatTV">
+    <img src="https://github-readme-stats.vercel.app/api/pin/?username=NineQing&repo=CatTV&theme=oneDark&hide_border=true&title_color=6366F1&icon_color=0EA5E9&text_color=cbd5e1" width="49%" alt="CatTV" />
   </a>
-  <a href="https://github.com/NineQing/BlackDex">
-    <img src="https://github-readme-stats.vercel.app/api/pin/?username=NineQing&repo=BlackDex&theme=shade-of-purple&hide_border=true&title_color=F59E0B&icon_color=14B8A6&text_color=cbd5e1" width="49%" />
+  <a href="https://github.com/NineQing/iDuanJu">
+    <img src="https://github-readme-stats.vercel.app/api/pin/?username=NineQing&repo=iDuanJu&theme=oneDark&hide_border=true&title_color=F59E0B&icon_color=14B8A6&text_color=cbd5e1" width="49%" alt="iDuanJu" />
   </a>
 </div>
 
@@ -126,15 +127,15 @@
 <img width="100%" src="https://capsule-render.vercel.app/api?type=soft&color=gradient&customColorList=6,11,20&height=3" />
 
 <h2 align="center">
-  <img src="https://media.giphy.com/media/jSKBmKkvo2dPQQtsR1/giphy.gif" width="24px" height="24px" style="vertical-align: middle; position: relative; top: -2px;"/>
+  <img src="https://media.giphy.com/media/jSKBmKkvo2dPQQtsR1/giphy.gif" width="24px" height="24px" style="vertical-align: middle; position: relative; top: -2px;" alt="📊"/>
   社区贡献
-  <img src="https://media.giphy.com/media/jSKBmKkvo2dPQQtsR1/giphy.gif" width="24px" height="24px" style="vertical-align: middle; position: relative; top: -2px;"/>
+  <img src="https://media.giphy.com/media/jSKBmKkvo2dPQQtsR1/giphy.gif" width="24px" height="24px" style="vertical-align: middle; position: relative; top: -2px;" alt="📊"/>
 </h2>
 
 <div align="center">
-<img src="https://github-profile-summary-cards.vercel.app/api/cards/stats?username=NineQing&theme=oneDark" width="33%" />
-<img src="https://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=NineQing&theme=oneDark" width="33%" />
-<img src="https://github-profile-summary-cards.vercel.app/api/cards/most-commit-language?username=NineQing&theme=oneDark" width="33%" />
+<img src="https://github-profile-summary-cards.vercel.app/api/cards/stats?username=NineQing&theme=oneDark" width="33%" alt="统计" />
+<img src="https://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=NineQing&theme=oneDark" width="33%" alt="语言仓库" />
+<img src="https://github-profile-summary-cards.vercel.app/api/cards/most-commit-language?username=NineQing&theme=oneDark" width="33%" alt="提交语言" />
 </div>
 
 <div align="center">
@@ -143,41 +144,42 @@
 
 <img width="100%" src="https://capsule-render.vercel.app/api?type=soft&color=gradient&customColorList=6,11,20&height=3" />
 
+<!-- GitHub 活动标题 -->
 <h2 align="center">
-  <img src="https://i.imgur.com/dBaSKWF.gif" height="24px" width="24px" style="vertical-align: middle; position: relative; top: -2px;"/>
+  <img src="https://media.giphy.com/media/l0HlNQ03J5JxX6lvaM/giphy.gif" width="24px" height="24px" style="vertical-align: middle; position: relative; top: -2px;" alt="🏆"/>
   GitHub 活动
-  <img src="https://i.imgur.com/dBaSKWF.gif" height="24px" width="24px" style="vertical-align: middle; position: relative; top: -2px;"/>
+  <img src="https://media.giphy.com/media/l0HlNQ03J5JxX6lvaM/giphy.gif" width="24px" height="24px" style="vertical-align: middle; position: relative; top: -2px;" alt="🏆"/>
 </h2>
 
 <div align="center">
 
-<!-- 贪吃蛇：默认指向 output 分支（Snake 官方推荐做法，最稳）。若你按下方“方案B”把蛇图提交到 main，则把这两个 src 换成 main 分支的 raw 链接 -->
+<!-- 贪吃蛇 -->
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/NineQing/NineQing/output/github-contribution-grid-snake-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/NineQing/NineQing/output/github-contribution-grid-snake.svg">
   <img alt="github contribution grid snake animation" src="https://raw.githubusercontent.com/NineQing/NineQing/output/github-contribution-grid-snake.svg" width="100%">
 </picture>
 
-<!-- 3D 贡献图：由 profile-3d-contrib 工作流生成到 main 分支（见下方说明） -->
+<!-- 3D 贡献图：由 profile-3d-contrib 工作流生成到 main 分支 -->
 <img src="https://raw.githubusercontent.com/NineQing/NineQing/main/profile-3d-contrib/profile-green.svg" width="100%" alt="3D 贡献图" />
 
-<img src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=NineQing&theme=oneDark" width="100%" />
+<img src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=NineQing&theme=oneDark" width="100%" alt="资料详情" />
 </div>
 
 <div align="center">
   <!-- ✏️ 语录 -->
-  <img src="https://readme-typing-svg.demolab.com/?font=Fira+Code&weight=600&size=18&pause=1200&color=14B8A6&center=true&vCenter=true&random=false&width=680&height=80&lines=%E2%80%9C%E7%B2%BE%E9%9B%95%E7%BB%86%E7%90%A2%E3%80%81%E6%88%90%E5%B0%B1%E9%9D%9E%E5%87%A1%E3%80%82%E2%80%9D;%E2%80%9CSilky%20smooth%2C%20end%20to%20end.%E2%80%9D;%E2%80%9CBy%20NineQing%E2%80%9D" alt="签名语录" />
+  <img src="https://readme-typing-svg.demolab.com/?font=Fira+Code&weight=600&size=18&pause=1200&color=14B8A6&center=true&vCenter=true&random=false&width=680&height=80&lines=%E2%80%9C%E7%B2%BE%E9%9B%95%E7%BB%86%E7%90%A2%E3%80%81%E6%88%90%E5%B0%B1%E9%9D%9E%E5%87%A1%E3%80%82%E2%80%9D;%E2%80%9CSilky%20smooth%2C+end+to+end.%E2%80%9D;%E2%80%9CBy+NineQing%E2%80%9D" alt="签名语录" />
 </div>
 
 <h3 align="center">
-  <img src="https://emojis.slackmojis.com/emojis/images/1531849430/4246/blob-sunglasses.gif?1531849430" width="26px" height="26px" style="vertical-align: middle; position: relative; top: -2px;"/>
+  <img src="https://emojis.slackmojis.com/emojis/images/1531849430/4246/blob-sunglasses.gif?1531849430" width="26px" height="26px" style="vertical-align: middle; position: relative; top: -2px;" alt="😎"/>
   感谢访问我的主页 · Let's build something silky ✨
-  <img src="https://emojis.slackmojis.com/emojis/images/1531849430/4246/blob-sunglasses.gif?1531849430" width="26px" height="26px" style="vertical-align: middle; position: relative; top: -2px;"/>
+  <img src="https://emojis.slackmojis.com/emojis/images/1531849430/4246/blob-sunglasses.gif?1531849430" width="26px" height="26px" style="vertical-align: middle; position: relative; top: -2px;" alt="😎"/>
 </h3>
 
 </div>
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:6EE7B7,50:14B8A6,100:0EA5E9&height=120&section=footer&animation=twinkling&fontAlignY=80" width="100%"/>
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:6EE7B7,50:14B8A6,100:0EA5E9&height=120&section=footer&animation=twinkling&fontAlignY=80" width="100%" alt="底部波浪" />
 
 <div align="center">
   <sub>© NineQing · 采用 <a href="https://opensource.org/licenses/MIT">MIT</a> 许可</sub>
