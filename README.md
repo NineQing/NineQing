@@ -25,7 +25,7 @@
 
 > 🧑‍💻 一名全栈开发者，专注 **音视频应用 / 影视CMS / 网站与小程序** 的开发与折腾
 > 🛠️ 喜欢把一套想法做成能直接跑起来的完整产品，从前端页面到后端接口
-> 🌐 个人主页：[https://nineqing.github.io](https://nineqing.github.io)
+> 🌐 个人主页：[https://nineqing.github.io/NineQing](https://nineqing.github.io/NineQing)
 
 <p align="center">
   <a href="https://github.com/NineQing"><img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub"/></a>
