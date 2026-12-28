@@ -25,7 +25,7 @@
 
 > 🧑‍💻 一名全栈开发者，专注 **音视频应用 / 影视CMS / 网站与小程序** 的开发与折腾
 > 🛠️ 喜欢把一套想法做成能直接跑起来的完整产品，从前端页面到后端接口
-> 🌐 个人主页：[https://nineqing.github.io/NineQing](https://nineqing.github.io/NineQing)
+> 🌐 个人主页：[nineqing.example.com](https://nineqing.example.com)
 
 <p align="center">
   <a href="https://github.com/NineQing"><img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub"/></a>
@@ -100,76 +100,73 @@
   精选项目
 </h2>
 
+<!--
+  ═══ 精选项目：动态卡(自生成SVG，真实数据·每日自动更新) + 自绘卡(常驻兜底) ═══
+  动态卡由 .github/workflows/cards.yml 生成到 assets/ 目录，永不裂图。
+  若哪天动态卡缺图，下面的自绘卡始终常驻兜底，不会出现开天窗。
+-->
 
+<!-- ① 动态 pin 卡：真实星标/语言/描述，Actions 每日更新。
+     注意：只放本人原创(非 fork)仓库，readme-stats 对 fork 仓库会报 User Repository Not found -->
 <p align="center">
-  <sub>✨ 动态卡片由 GitHub Actions 每日自动更新（真实 Star / 语言 / 描述）</sub>
+  <sub>✨ 卡片由 GitHub Actions 每日自动更新（真实 Star / 语言 / 描述）</sub>
 </p>
 
-<div align="center">
-  <a href="https://github.com/NineQing/nineqingaudiovisual"><img src="./assets/pin-nineqingaudiovisual.svg" width="48%" alt="nineqingaudiovisual" /></a>
-  <a href="https://github.com/NineQing/mowebhtv"><img src="./assets/pin-mowebhtv.svg" width="48%" alt="mowebhtv" /></a>
-  <a href="https://github.com/NineQing/ax"><img src="./assets/pin-ax.svg" width="48%" alt="ax" /></a>
-  <a href="https://github.com/NineQing/NineQing"><img src="./assets/pin-NineQing.svg" width="48%" alt="NineQing" /></a>
-</div>
+<!-- ① 主卡：浅色清爽风，引用 Actions 生成的 SVG（生成失败时自动降级显示下方兜底卡） -->
+<p align="center">
+  <a href="https://github.com/NineQing/nineqingaudiovisual"><img src="./assets/pin-nineqingaudiovisual.svg" width="48%" alt="nineqingaudiovisual · 玖卿视听点播源码" /></a>
+  <a href="https://github.com/NineQing/mowebhtv"><img src="./assets/pin-mowebhtv.svg" width="48%" alt="mowebhtv · 影视网站前端" /></a>
+  <a href="https://github.com/NineQing/ax"><img src="./assets/pin-ax.svg" width="48%" alt="ax · 工具实验项目" /></a>
+  <a href="https://github.com/NineQing/NineQing"><img src="./assets/pin-NineQing.svg" width="48%" alt="NineQing · 主页配置" /></a>
+</p>
 
-<!-- ② 自绘卡：纯 HTML/CSS，零外链依赖，永久兜底 -->
-<details>
-<summary>📌 <b>项目速览（常驻兜底卡 · 点击展开/收起）</b></summary>
-
-<br>
-
+<!-- ② 浅色自绘卡：不依赖任何外链，永久兜底 + 补充亮点 -->
 <table border="0" cellspacing="0" cellpadding="0" width="100%">
 <tr>
-<td width="50%" valign="top" align="center" style="padding:6px;">
-  <a href="https://github.com/NineQing/nineqingaudiovisual" style="text-decoration:none;">
-    <table border="0" cellspacing="0" cellpadding="12" width="94%" style="background:#0f172a;border:1px solid #1e293b;border-radius:10px;">
-      <tr><td>
-        <div style="font-size:16px;font-weight:700;color:#0EA5E9;">📺 nineqingaudiovisual</div>
-        <div style="font-size:13px;color:#94a3b8;margin:6px 0 10px;">玖卿视听 · 音视频点播站点源码</div>
-        <img src="https://img.shields.io/badge/PHP-项目-0EA5E9" alt="PHP"/>
-      </td></tr>
-    </table>
-  </a>
+<td width="50%" valign="top" align="center" style="padding:7px;">
+  <table border="0" cellspacing="0" cellpadding="0" width="96%" style="background:linear-gradient(135deg,#f0f9ff,#ecfeff);border:1px solid #bae6fd;border-radius:12px;">
+    <tr><td style="padding:14px 16px;">
+      <div style="font-size:15.5px;font-weight:700;color:#0369a1;">📺 nineqingaudiovisual</div>
+      <div style="font-size:12.5px;color:#64748b;margin:6px 0 9px;">玖卿视听 · 点播站点源码，前后端一体，可直接部署</div>
+      <span style="font-size:11px;font-weight:600;padding:3px 9px;border-radius:999px;background:#0EA5E9;color:#fff;">PHP</span>
+      <span style="font-size:11px;font-weight:600;padding:3px 9px;border-radius:999px;background:#e0f2fe;color:#0369a1;">音视频</span>
+    </td></tr>
+  </table>
 </td>
-<td width="50%" valign="top" align="center" style="padding:6px;">
-  <a href="https://github.com/NineQing/mowebhtv" style="text-decoration:none;">
-    <table border="0" cellspacing="0" cellpadding="12" width="94%" style="background:#0f172a;border:1px solid #1e293b;border-radius:10px;">
-      <tr><td>
-        <div style="font-size:16px;font-weight:700;color:#14B8A6;">📺 mowebhtv</div>
-        <div style="font-size:13px;color:#94a3b8;margin:6px 0 10px;">玖卿视听 Web · 影视网站前端</div>
-        <img src="https://img.shields.io/badge/HTML-项目-14B8A6" alt="HTML"/>
-      </td></tr>
-    </table>
-  </a>
+<td width="50%" valign="top" align="center" style="padding:7px;">
+  <table border="0" cellspacing="0" cellpadding="0" width="96%" style="background:linear-gradient(135deg,#f0fdfa,#ecfeff);border:1px solid #99f6e4;border-radius:12px;">
+    <tr><td style="padding:14px 16px;">
+      <div style="font-size:15.5px;font-weight:700;color:#0f766e;">📱 mowebhtv</div>
+      <div style="font-size:12.5px;color:#64748b;margin:6px 0 9px;">响应式影视前端，适配手机 / 平板 / TV</div>
+      <span style="font-size:11px;font-weight:600;padding:3px 9px;border-radius:999px;background:#14B8A6;color:#fff;">HTML</span>
+      <span style="font-size:11px;font-weight:600;padding:3px 9px;border-radius:999px;background:#ccfbf1;color:#0f766e;">响应式</span>
+    </td></tr>
+  </table>
 </td>
 </tr>
 <tr>
-<td width="50%" valign="top" align="center" style="padding:6px;">
-  <a href="https://github.com/NineQing/ax" style="text-decoration:none;">
-    <table border="0" cellspacing="0" cellpadding="12" width="94%" style="background:#0f172a;border:1px solid #1e293b;border-radius:10px;">
-      <tr><td>
-        <div style="font-size:16px;font-weight:700;color:#6366F1;">🛠️ ax</div>
-        <div style="font-size:13px;color:#94a3b8;margin:6px 0 10px;">个人工具 / 实验项目</div>
-        <img src="https://img.shields.io/badge/Tool-项目-6366F1" alt="Tool"/>
-      </td></tr>
-    </table>
-  </a>
+<td width="50%" valign="top" align="center" style="padding:7px;">
+  <table border="0" cellspacing="0" cellpadding="0" width="96%" style="background:linear-gradient(135deg,#eef2ff,#f0f9ff);border:1px solid #c7d2fe;border-radius:12px;">
+    <tr><td style="padding:14px 16px;">
+      <div style="font-size:15.5px;font-weight:700;color:#4338ca;">🛠️ ax</div>
+      <div style="font-size:12.5px;color:#64748b;margin:6px 0 9px;">个人工具与实验场，小脚本与折腾片段</div>
+      <span style="font-size:11px;font-weight:600;padding:3px 9px;border-radius:999px;background:#6366F1;color:#fff;">Tool</span>
+      <span style="font-size:11px;font-weight:600;padding:3px 9px;border-radius:999px;background:#e0e7ff;color:#4338ca;">脚本</span>
+    </td></tr>
+  </table>
 </td>
-<td width="50%" valign="top" align="center" style="padding:6px;">
-  <a href="https://github.com/NineQing/NineQing" style="text-decoration:none;">
-    <table border="0" cellspacing="0" cellpadding="12" width="94%" style="background:#0f172a;border:1px solid #1e293b;border-radius:10px;">
-      <tr><td>
-        <div style="font-size:16px;font-weight:700;color:#F59E0B;">🌊 NineQing</div>
-        <div style="font-size:13px;color:#94a3b8;margin:6px 0 10px;">主页配置 · 动图与工作流源码</div>
-        <img src="https://img.shields.io/badge/Config-项目-F59E0B" alt="Config"/>
-      </td></tr>
-    </table>
-  </a>
+<td width="50%" valign="top" align="center" style="padding:7px;">
+  <table border="0" cellspacing="0" cellpadding="0" width="96%" style="background:linear-gradient(135deg,#fffbeb,#f0fdfa);border:1px solid #fde68a;border-radius:12px;">
+    <tr><td style="padding:14px 16px;">
+      <div style="font-size:15.5px;font-weight:700;color:#b45309;">🌊 NineQing</div>
+      <div style="font-size:12.5px;color:#64748b;margin:6px 0 9px;">主页配置 · 动图 / 卡片 / 奖杯工作流源码</div>
+      <span style="font-size:11px;font-weight:600;padding:3px 9px;border-radius:999px;background:#F59E0B;color:#fff;">Actions</span>
+      <span style="font-size:11px;font-weight:600;padding:3px 9px;border-radius:999px;background:#fef3c7;color:#b45309;">主页</span>
+    </td></tr>
+  </table>
 </td>
 </tr>
 </table>
-
-</details>
 
 <div align="center">
   <a href="https://github.com/NineQing?tab=repositories">
