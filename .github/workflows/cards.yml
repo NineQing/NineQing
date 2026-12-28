@@ -1,6 +1,6 @@
 # 生成精选项目 pin 卡 + 真实奖杯 SVG，提交到 assets/ 目录
 # README 引用的是仓库内静态 SVG → 不依赖第三方公共服务、永不裂图
-#   · pin 卡：真实 Star/语言/描述（github-readme-stats 官方 action 本地渲染）
+#   · pin 卡：只放本人原创(非 fork)仓库，real Star/语言/描述（readme-stats 对 fork 仓库会报 User Repository Not found）
 #   · 奖杯：真实成就等级（本地脚本按 GitHub 数据绘制；公共服务已 402，故自生成）
 name: Profile Cards & Trophy
 
@@ -23,19 +23,19 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      # ── 1. 四张 pin 卡（真实数据，oneDark + 青蓝高亮）──
+      # ── 1. 四张 pin 卡（原创仓库，oneDark + 青蓝高亮）──
       - name: pin · nineqingaudiovisual
         uses: readme-tools/github-readme-stats-action@v1
         with: { card: pin, options: "username=NineQing&repo=nineqingaudiovisual&theme=onedark&title_color=0EA5E9&icon_color=14B8A6&text_color=c9d5e5&bg_color=0f172a&hide_border=true&description_lines_count=2", path: assets/pin-nineqingaudiovisual.svg, token: "${{ secrets.GITHUB_TOKEN }}" }
-      - name: pin · MarcoMovie
+      - name: pin · mowebhtv
         uses: readme-tools/github-readme-stats-action@v1
-        with: { card: pin, options: "username=NineQing&repo=MarcoMovie&theme=onedark&title_color=14B8A6&icon_color=14B8A6&text_color=c9d5e5&bg_color=0f172a&hide_border=true&description_lines_count=2", path: assets/pin-MarcoMovie.svg, token: "${{ secrets.GITHUB_TOKEN }}" }
-      - name: pin · CatTV
+        with: { card: pin, options: "username=NineQing&repo=mowebhtv&theme=onedark&title_color=14B8A6&icon_color=14B8A6&text_color=c9d5e5&bg_color=0f172a&hide_border=true&description_lines_count=2", path: assets/pin-mowebhtv.svg, token: "${{ secrets.GITHUB_TOKEN }}" }
+      - name: pin · ax
         uses: readme-tools/github-readme-stats-action@v1
-        with: { card: pin, options: "username=NineQing&repo=CatTV&theme=onedark&title_color=6366F1&icon_color=14B8A6&text_color=c9d5e5&bg_color=0f172a&hide_border=true&description_lines_count=2", path: assets/pin-CatTV.svg, token: "${{ secrets.GITHUB_TOKEN }}" }
-      - name: pin · iDuanJu
+        with: { card: pin, options: "username=NineQing&repo=ax&theme=onedark&title_color=6366F1&icon_color=14B8A6&text_color=c9d5e5&bg_color=0f172a&hide_border=true&description_lines_count=2", path: assets/pin-ax.svg, token: "${{ secrets.GITHUB_TOKEN }}" }
+      - name: pin · NineQing
         uses: readme-tools/github-readme-stats-action@v1
-        with: { card: pin, options: "username=NineQing&repo=iDuanJu&theme=onedark&title_color=F59E0B&icon_color=14B8A6&text_color=c9d5e5&bg_color=0f172a&hide_border=true&description_lines_count=2", path: assets/pin-iDuanJu.svg, token: "${{ secrets.GITHUB_TOKEN }}" }
+        with: { card: pin, options: "username=NineQing&repo=NineQing&theme=onedark&title_color=F59E0B&icon_color=14B8A6&text_color=c9d5e5&bg_color=0f172a&hide_border=true&description_lines_count=2", path: assets/pin-NineQing.svg, token: "${{ secrets.GITHUB_TOKEN }}" }
 
       # ── 2. 奖杯：本地脚本绘制（真实数据，零外链，永不失败）──
       - name: trophy · 本地生成
