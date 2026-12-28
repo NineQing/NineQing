@@ -91,10 +91,12 @@ def main():
         lang = "Code"
 
     # 6 个奖杯维度（经典分类）
+    issues = d["contributionsCollection"]["totalIssueContribution"] if d else 0
+    contributed = d["repositoriesContributedTo"]["totalCount"] if d else 0
     trophies = [
         ("Stars", stars), ("Commits", commits), ("Followers", followers),
-        ("PRs", prs), ("Issues", d["contributionsCollection"]["totalIssueContribution"]),
-        ("Contributed", d["repositoriesContributedTo"]["totalCount"]),
+        ("PRs", prs), ("Issues", issues),
+        ("Contributed", contributed),
     ]
 
     # 计算每个维度段位
