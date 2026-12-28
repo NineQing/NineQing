@@ -25,7 +25,7 @@
 
 > 🧑‍💻 一名全栈开发者，专注 **音视频应用 / 影视CMS / 网站与小程序** 的开发与折腾
 > 🛠️ 喜欢把一套想法做成能直接跑起来的完整产品，从前端页面到后端接口
-> 🌐 个人主页：[nineqing.example.com](https://nineqing.example.com)
+> 🌐 个人主页：[https://nineqing.github.io](https://nineqing.github.io)
 
 <p align="center">
   <a href="https://github.com/NineQing"><img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub"/></a>
@@ -100,19 +100,16 @@
   精选项目
 </h2>
 
-<!--
-  ═══ 精选项目：动态卡(自生成SVG，真实数据·每日自动更新) + 自绘卡(常驻兜底) ═══
-  动态卡由 .github/workflows/cards.yml 生成到 assets/ 目录，永不裂图。
-  若哪天动态卡缺图，下面的自绘卡始终常驻兜底，不会出现开天窗。
--->
 
-<!-- ① 动态 pin 卡：真实星标/语言/描述，Actions 每日更新 -->
+<p align="center">
+  <sub>✨ 动态卡片由 GitHub Actions 每日自动更新（真实 Star / 语言 / 描述）</sub>
+</p>
+
 <div align="center">
   <a href="https://github.com/NineQing/nineqingaudiovisual"><img src="./assets/pin-nineqingaudiovisual.svg" width="48%" alt="nineqingaudiovisual" /></a>
-  <a href="https://github.com/NineQing/MarcoMovie"><img src="./assets/pin-MarcoMovie.svg" width="48%" alt="MarcoMovie" /></a>
-  <a href="https://github.com/NineQing/CatTV"><img src="./assets/pin-CatTV.svg" width="48%" alt="CatTV" /></a>
-  <a href="https://github.com/NineQing/iDuanJu"><img src="./assets/pin-iDuanJu.svg" width="48%" alt="iDuanJu" /></a>
-  <sub>✨ 动态卡片由 GitHub Actions 每日自动更新（真实 Star / 语言 / 描述）</sub>
+  <a href="https://github.com/NineQing/mowebhtv"><img src="./assets/pin-mowebhtv.svg" width="48%" alt="mowebhtv" /></a>
+  <a href="https://github.com/NineQing/ax"><img src="./assets/pin-ax.svg" width="48%" alt="ax" /></a>
+  <a href="https://github.com/NineQing/NineQing"><img src="./assets/pin-NineQing.svg" width="48%" alt="NineQing" /></a>
 </div>
 
 <!-- ② 自绘卡：纯 HTML/CSS，零外链依赖，永久兜底 -->
@@ -135,11 +132,11 @@
   </a>
 </td>
 <td width="50%" valign="top" align="center" style="padding:6px;">
-  <a href="https://github.com/NineQing/MarcoMovie" style="text-decoration:none;">
+  <a href="https://github.com/NineQing/mowebhtv" style="text-decoration:none;">
     <table border="0" cellspacing="0" cellpadding="12" width="94%" style="background:#0f172a;border:1px solid #1e293b;border-radius:10px;">
       <tr><td>
-        <div style="font-size:16px;font-weight:700;color:#14B8A6;">🎬 MarcoMovie</div>
-        <div style="font-size:13px;color:#94a3b8;margin:6px 0 10px;">影视播放 / 点播应用</div>
+        <div style="font-size:16px;font-weight:700;color:#14B8A6;">📺 mowebhtv</div>
+        <div style="font-size:13px;color:#94a3b8;margin:6px 0 10px;">玖卿视听 Web · 影视网站前端</div>
         <img src="https://img.shields.io/badge/HTML-项目-14B8A6" alt="HTML"/>
       </td></tr>
     </table>
@@ -148,23 +145,23 @@
 </tr>
 <tr>
 <td width="50%" valign="top" align="center" style="padding:6px;">
-  <a href="https://github.com/NineQing/CatTV" style="text-decoration:none;">
+  <a href="https://github.com/NineQing/ax" style="text-decoration:none;">
     <table border="0" cellspacing="0" cellpadding="12" width="94%" style="background:#0f172a;border:1px solid #1e293b;border-radius:10px;">
       <tr><td>
-        <div style="font-size:16px;font-weight:700;color:#6366F1;">📡 CatTV</div>
-        <div style="font-size:13px;color:#94a3b8;margin:6px 0 10px;">电视直播 / 影视 TV 源</div>
-        <img src="https://img.shields.io/badge/TV-项目-6366F1" alt="TV"/>
+        <div style="font-size:16px;font-weight:700;color:#6366F1;">🛠️ ax</div>
+        <div style="font-size:13px;color:#94a3b8;margin:6px 0 10px;">个人工具 / 实验项目</div>
+        <img src="https://img.shields.io/badge/Tool-项目-6366F1" alt="Tool"/>
       </td></tr>
     </table>
   </a>
 </td>
 <td width="50%" valign="top" align="center" style="padding:6px;">
-  <a href="https://github.com/NineQing/iDuanJu" style="text-decoration:none;">
+  <a href="https://github.com/NineQing/NineQing" style="text-decoration:none;">
     <table border="0" cellspacing="0" cellpadding="12" width="94%" style="background:#0f172a;border:1px solid #1e293b;border-radius:10px;">
       <tr><td>
-        <div style="font-size:16px;font-weight:700;color:#F59E0B;">📱 iDuanJu</div>
-        <div style="font-size:13px;color:#94a3b8;margin:6px 0 10px;">短剧应用源码</div>
-        <img src="https://img.shields.io/badge/短剧-项目-F59E0B" alt="短剧"/>
+        <div style="font-size:16px;font-weight:700;color:#F59E0B;">🌊 NineQing</div>
+        <div style="font-size:13px;color:#94a3b8;margin:6px 0 10px;">主页配置 · 动图与工作流源码</div>
+        <img src="https://img.shields.io/badge/Config-项目-F59E0B" alt="Config"/>
       </td></tr>
     </table>
   </a>
