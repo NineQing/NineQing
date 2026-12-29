@@ -4,8 +4,8 @@
 <text x="20" y="34" font-size="15" font-weight="700" fill="#F59E0B">🌊 NineQing/NineQing</text>
 <text x="20" y="56" font-size="11.5" fill="#64748b">主页配置 · 动图/卡片/奖杯源码</text>
 <g transform="translate(22,74)">
-  <circle cx="4" cy="4" r="4" fill="#F59E0B"/>
-  <text x="14" y="8" font-size="10.5" fill="#475569" font-weight="600">Config</text>
+  <circle cx="4" cy="4" r="4" fill="#3498db"/>
+  <text x="14" y="8" font-size="10.5" fill="#475569" font-weight="600">Python</text>
   <g transform="translate(120,0)"><path d="M0 2.2 2.7 5 6.6 5 3.4 7 4.6 10.8 0 8.6-4.6 10.8-3.4 7-6.6 5-2.7 2.2 0 0Z" fill="#F59E0B" transform="translate(0,0)"/></g>
   <text x="132" y="8" font-size="10.5" fill="#475569" font-weight="600">0</text>
   <text x="175" y="8" font-size="9.5" fill="#94a3b8">updated daily · Actions</text>
